@@ -50,6 +50,13 @@ export const ENEMY_DEFS: Record<EnemyType, EnemyDef> = {
   warlord: { name: 'Warlord', hp: 3500, speed: 2.2, scale: 1.9, gold: 250, wallDps: 70, climb: 0, headMult: 2, armor: 0.3, meleeDmg: 40, torso: 0x1c1c1c, arms: 0x2a2a2a, legs: 0x1a1a1a, helm: 'great', helmColor: 0xc9a227, weapon: 'axe', shield: -1, notable: true },
 };
 
+function wallStopZ(t: EnemyType) {
+  if (t === 'ram') return ENEMY_WALL_Z - 2.9;
+  if (t === 'warlord') return ENEMY_WALL_Z - 0.7;
+  if (t === 'cavalry') return ENEMY_WALL_Z - 1.0;
+  return ENEMY_WALL_Z;
+}
+
 export class Enemy {
   x = 0;
   y = 0;
@@ -372,11 +379,7 @@ export class Enemies {
       const sp = d.speed * e.speedMul;
       switch (e.state) {
         case 'march': {
-          let tz = ENEMY_WALL_Z;
-          if (e.type === 'archer') tz = e.stopZ;
-          else if (e.type === 'ram') tz = ENEMY_WALL_Z - 2.9;
-          else if (e.type === 'warlord') tz = ENEMY_WALL_Z - 0.7;
-          else if (e.type === 'cavalry') tz = ENEMY_WALL_Z - 1.0;
+          const tz = e.type === 'archer' ? e.stopZ : wallStopZ(e.type);
           const dx = e.laneX - e.x;
           const dz = tz - e.z;
           const dist = Math.hypot(dx, dz);
@@ -422,7 +425,7 @@ export class Enemies {
               climbers++;
             }
           }
-          if (e.z < ENEMY_WALL_Z - 1.6) e.state = 'march';
+          if (e.z < wallStopZ(e.type) - 1.6) e.state = 'march';
           break;
         }
         case 'climb': {
