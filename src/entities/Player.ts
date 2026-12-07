@@ -107,7 +107,7 @@ export class Player extends Defender {
       return;
     }
     this.viewRoot.visible = true;
-    const w = this.weapon;
+    let w = this.weapon;
 
     if (active) {
       const sens = 0.0022 * (1 - this.ads * 0.55) * g.sensitivity;
@@ -117,6 +117,7 @@ export class Player extends Defender {
       for (let i = 0; i < 3; i++) if (inp.hit(`Digit${i + 1}`)) this.select(i);
       if (inp.wheel !== 0) this.select((this.cur + (inp.wheel > 0 ? 1 : 2)) % 3);
       if (inp.hit('KeyQ')) this.select((this.cur + 2) % 3);
+      w = this.weapon;
       if (inp.hit('KeyR')) this.startReload();
       if (inp.hit('KeyG')) this.throwGrenade();
 
