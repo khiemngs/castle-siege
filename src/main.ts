@@ -29,7 +29,13 @@ const game = new Game($('app'), quality);
 game.loop();
 $('loading').classList.add('hidden');
 
-const lock = () => void game.input.lock();
+const lock = () =>
+  void game.input.lock().then((ok) => {
+    if (!ok && game.state === 'playing') {
+      game.paused = true;
+      $('pause').classList.remove('hidden');
+    }
+  });
 
 $('start').addEventListener('click', () => {
   game.sfx.init();

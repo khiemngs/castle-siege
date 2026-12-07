@@ -42,6 +42,7 @@ export class Input {
       if (!this.locked) this.mouseDown = [false, false, false];
       this.onLockChange(this.locked);
     });
+    document.addEventListener('pointerlockerror', () => this.onLockChange(false));
   }
 
   lock(): Promise<boolean> {
