@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Castle Siege — Co-op Defense</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="hud" class="hidden">
+      <div id="vignette"></div>
+      <div id="crosshair"><i></i><i></i><i></i><i></i></div>
+      <div id="hitmarker"></div>
+      <div id="scope"></div>
+      <div id="topbar">
+        <div id="wave-label">WAVE 1</div>
+        <div id="castle-bar"><div id="castle-fill"></div><span id="castle-text">Castle</span></div>
+        <div id="enemy-count">0 enemies</div>
+      </div>
+      <div id="team"></div>
+      <canvas id="minimap" width="200" height="200"></canvas>
+      <div id="feed"></div>
+      <div id="chat"></div>
+      <div id="announce"><h1></h1><p></p></div>
+      <div id="bottom-left">
+        <div id="hp-bar"><div id="hp-fill"></div><span id="hp-text">100</span></div>
+        <div id="gold">0 gold</div>
+      </div>
+      <div id="bottom-right">
+        <div id="weapon-name">Arquebus Rifle</div>
+        <div id="ammo"><b>30</b> / 30</div>
+        <div id="grenades">Grenades: 3</div>
+        <div id="slots"></div>
+      </div>
+      <div id="downed" class="hidden"><h2>You are down!</h2><p>Respawning in <span id="respawn">8</span>s — your squad holds the wall.</p></div>
+      <div id="fps"></div>
+    </div>
+
+    <div id="menu" class="screen">
+      <div class="panel">
+        <h1 class="title">CASTLE SIEGE</h1>
+        <p class="subtitle">Four defenders. One castle. An endless horde.</p>
+        <p class="lore">The year is 1347. Armed with smuggled black-powder rifles, you and three loyal companions hold the walls of Ravenmoor against the Iron Duke's army. Survive ten waves.</p>
+        <div class="squad">
+          <div class="mate" style="--c: #ffd34d"><b>You</b><span>Commander</span></div>
+          <div class="mate" style="--c: #5aa9ff"><b>Sir Aldric</b><span>Rifleman</span></div>
+          <div class="mate" style="--c: #7fdc6a"><b>Brother Tuck</b><span>Blunderbuss</span></div>
+          <div class="mate" style="--c: #ff7ad0"><b>Lady Mara</b><span>Marksman</span></div>
+        </div>
+        <div class="row">
+          <label>Difficulty</label>
+          <div class="seg" id="difficulty">
+            <button data-v="squire">Squire</button>
+            <button data-v="knight" class="on">Knight</button>
+            <button data-v="legend">Legend</button>
+          </div>
+        </div>
+        <div class="row">
+          <label>Graphics</label>
+          <div class="seg" id="quality">
+            <button data-v="low">Low</button>
+            <button data-v="high" class="on">High</button>
+          </div>
+        </div>
+        <button id="start" class="big">Defend the Castle</button>
+        <div class="controls">
+          <span><kbd>WASD</kbd> move</span><span><kbd>Mouse</kbd> aim</span><span><kbd>LMB</kbd> fire</span><span><kbd>RMB</kbd> aim down sights</span>
+          <span><kbd>1-3</kbd>/<kbd>Wheel</kbd> weapon</span><span><kbd>R</kbd> reload</span><span><kbd>G</kbd> grenade</span><span><kbd>Shift</kbd> sprint</span><span><kbd>Space</kbd> jump</span><span><kbd>Esc</kbd> pause</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="pause" class="screen hidden">
+      <div class="panel small">
+        <h2>Paused</h2>
+        <button id="resume" class="big">Resume</button>
+        <div class="row">
+          <label>Mouse sensitivity</label>
+          <input id="sens" type="range" min="0.3" max="2.5" step="0.05" value="1" />
+        </div>
+        <div class="row">
+          <label>Volume</label>
+          <input id="vol" type="range" min="0" max="1" step="0.05" value="0.7" />
+        </div>
+        <button id="quit" class="ghost">Abandon castle</button>
+      </div>
+    </div>
+
+    <div id="shop" class="screen hidden">
+      <div class="panel">
+        <h2 id="shop-title">Wave cleared!</h2>
+        <p id="shop-sub">Spend your gold before the next assault.</p>
+        <div id="shop-gold"></div>
+        <div id="shop-items"></div>
+        <button id="next-wave" class="big">Sound the horn</button>
+      </div>
+    </div>
+
+    <div id="over" class="screen hidden">
+      <div class="panel">
+        <h1 id="over-title" class="title">THE CASTLE HAS FALLEN</h1>
+        <p id="over-sub"></p>
+        <div id="over-stats"></div>
+        <button id="restart" class="big">Try again</button>
+      </div>
+    </div>
+
+    <div id="loading" class="screen"><div class="panel small"><h2>Raising the walls…</h2></div></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
