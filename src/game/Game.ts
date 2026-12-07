@@ -234,6 +234,7 @@ export class Game {
   finish(won: boolean) {
     this.state = won ? 'won' : 'over';
     this.input.unlock();
+    this.hud.update(0, this);
     if (won) this.sfx.fanfare();
     else this.sfx.horn();
     document.getElementById('over-title')!.textContent = won ? 'RAVENMOOR STANDS!' : 'THE CASTLE HAS FALLEN';
